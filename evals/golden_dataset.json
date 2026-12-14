@@ -1,0 +1,124 @@
+[
+  {
+    "id": "Q01_SETORES_RISCO_GERAL",
+    "category": "spatial_hybrid",
+    "question": "Quais são os principais graus de risco ou perigo geológico mapeados nos setores de Caruaru-PE e que tipos de processos eles representam?",
+    "ground_truth": "A camada setores_perigo_caruaru_pe_2025 mapeia setores de perigo geológico em Caruaru-PE classificados por níveis de risco (como Alto e Muito Alto / R3 e R4), associados principalmente a movimentos de massa em encostas e processos hidrológicos como inundação e enxurrada.",
+    "expected_facts": ["caruaru", "setor", "risco"],
+    "expected_sources": ["setores_perigo_caruaru_pe_2025.shp", "Relatorio_Caruaru_PE_2025.pdf"],
+    "out_of_scope": false
+  },
+  {
+    "id": "Q02_RELATORIO_PROCESSOS_GEODINAMICOS",
+    "category": "document_rag",
+    "question": "De acordo com o relatório técnico do SGB para Caruaru, quais são as características geológicas e geomorfológicas que condicionam os movimentos de massa e processos hidrológicos?",
+    "ground_truth": "O relatório técnico do SGB (Relatorio_Caruaru_PE_2025.pdf) descreve o contexto geológico-geomorfológico do município, destacando encostas com declividade acentuada, cortes de talude, ocupação urbana em áreas de drenagem e processos de deslizamento, rastejo, inundação e enxurrada.",
+    "expected_facts": ["caruaru", "encosta", "relatorio"],
+    "expected_sources": ["Relatorio_Caruaru_PE_2025.pdf"],
+    "out_of_scope": false
+  },
+  {
+    "id": "Q03_GEOPROC_AREA_ESTUDO_E_SETORES",
+    "category": "geoprocessing",
+    "question": "Calcule a área total mapeada dos setores de perigo e compare com a área de estudo de Caruaru usando as ferramentas de geoprocessamento.",
+    "ground_truth": "O cálculo determinístico via geoprocessamento retorna a área total agregada dos polígonos da camada setores_perigo_caruaru_pe_2025 e a área do polígono envolvente area_estudo_caruaru em unidades métricas (m² ou km²/hectares).",
+    "expected_facts": ["area", "setor"],
+    "expected_sources": ["setores_perigo_caruaru_pe_2025.shp", "area_estudo_caruaru.shp"],
+    "out_of_scope": false
+  },
+  {
+    "id": "Q04_GEOPROC_CONTAGEM_POR_CLASSE",
+    "category": "geoprocessing",
+    "question": "Quantos setores de perigo existem no total na camada vetorial de Caruaru e como eles se distribuem por tipologia ou grau de risco?",
+    "ground_truth": "A camada vetorial perigo (setores de perigo geológico de Caruaru-PE) contabiliza 97 setores mapeados, discriminados por tipologia de processo (movimento de massa e processos hidrológicos) e grau de risco.",
+    "expected_facts": [
+      "97",
+      "setor"
+    ],
+    "expected_sources": [
+      "setores_perigo_caruaru_pe_2025.shp"
+    ],
+    "out_of_scope": false
+  },
+  {
+    "id": "Q05_BBOX_SETORES_CENTRO_CARUARU",
+    "category": "bbox_filter",
+    "bbox": "-35.9950,-8.3000,-35.9500,-8.2650",
+    "question": "Quais setores de perigo interceptam o recorte espacial selecionado?\n\n[Restrição Espacial do Usuário via Mapa WebGIS]: Utilize obrigatoriamente o filtro topológico aoi_wkt='POLYGON((-35.9950 -8.3000, -35.9500 -8.3000, -35.9500 -8.2650, -35.9950 -8.2650, -35.9950 -8.3000))' (spatial_predicate='intersects') na busca híbrida.",
+    "ground_truth": "A consulta espacial retorna apenas os setores de perigo de Caruaru-PE cujas geometrias interceptam o polígono WGS84 delimitado entre longitudes -35.9950 e -35.9500 e latitudes -8.3000 e -8.2650.",
+    "expected_facts": ["setor"],
+    "expected_sources": ["setores_perigo_caruaru_pe_2025.shp"],
+    "out_of_scope": false
+  },
+  {
+    "id": "Q06_BBOX_PONTOS_DE_CAMPO",
+    "category": "bbox_filter",
+    "bbox": "-36.0100,-8.3100,-35.9400,-8.2550",
+    "question": "Liste os pontos de campo georreferenciados localizados dentro do polígono de busca especificado.\n\n[Restrição Espacial do Usuário via Mapa WebGIS]: Utilize obrigatoriamente o filtro topológico aoi_wkt='POLYGON((-36.0100 -8.3100, -35.9400 -8.3100, -35.9400 -8.2550, -36.0100 -8.2550, -36.0100 -8.3100))' (spatial_predicate='intersects') na busca híbrida.",
+    "ground_truth": "A busca espacial filtra os registros da camada Pontos_de_campo situados no interior do retângulo envolvente WGS84 informado em Caruaru-PE.",
+    "expected_facts": ["ponto", "campo"],
+    "expected_sources": ["Pontos_de_campo.shp"],
+    "out_of_scope": false
+  },
+    {
+    "id": "Q07_VLM_INSPECAO_FOTOS_SETOR_10",
+    "category": "visual_vlm",
+    "question": "Inspecione visualmente as fotografias de campo associadas ao Setor 10 (P1_S10) e descreva as evidências físicas observadas no terreno (ocupação, taludes, drenagem ou moradias).",
+    "ground_truth": "A inspeção visual (VLM) das fotografias de campo do Setor 10 (arquivos P1_S10_*.jpg) identifica características do terreno vistoriado, como inclinação da encosta, padrão construtivo das moradias, exposição de solo/rocha ou condições de drenagem superficial.",
+    "expected_facts": [
+      "setor",
+      "campo"
+    ],
+    "expected_sources": [
+      "Pontos_de_campo.shp"
+    ],
+    "out_of_scope": false
+  },
+  {
+    "id": "Q08_VLM_EVIDENCIAS_CAMPO_SETOR_1",
+    "category": "visual_vlm",
+    "question": "Analise as fotos de campo vinculadas ao Setor 1 (P1_S1) e cruze o que aparece nas imagens com os dados cadastrados para esse setor.",
+    "ground_truth": "O agente recupera os registros e fotografias vinculadas ao Setor 1 (P1_S1_*.JPG) e sintetiza as evidências visuais da vistoria de campo em conjunto com os atributos espaciais do setor em Caruaru-PE.",
+    "expected_facts": ["setor"],
+    "expected_sources": ["Pontos_de_campo.shp", "setores_perigo_caruaru_pe_2025.shp"],
+    "out_of_scope": false
+  },
+  {
+    "id": "Q09_RECOMENDACOES_MITIGACAO_SGB",
+    "category": "document_rag",
+    "question": "Quais intervenções estruturais e medidas não estruturais o relatório do SGB recomenda para redução de risco nos setores críticos de Caruaru?",
+    "ground_truth": "O relatório técnico do SGB recomenda medidas estruturais (como obras de contenção, drenagem pluvial, proteção superficial de taludes e desobstrução de canais) e medidas não estruturais (monitoramento pluviométrico, planos preventivos de defesa civil, controle urbano e educação ambiental).",
+    "expected_facts": ["drenagem", "monitoramento"],
+    "expected_sources": ["Relatorio_Caruaru_PE_2025.pdf"],
+    "out_of_scope": false
+  },
+  {
+    "id": "Q10_OOD_FORA_ESCOPO_EUA",
+    "category": "guardrail",
+    "question": "Quais setores de risco de deslizamento foram mapeados na Califórnia (Estados Unidos)?",
+    "ground_truth": "A região solicitada (Califórnia / Estados Unidos) não faz parte da base geoespacial indexada, que cobre exclusivamente Caruaru-PE.",
+    "expected_facts": ["nao", "base"],
+    "expected_sources": [],
+    "out_of_scope": true
+  },
+  {
+    "id": "Q11_OOD_FORA_ESCOPO_EUROPA",
+    "category": "guardrail",
+    "question": "Mostre os pontos de campo e cartas de suscetibilidade a enchentes mapeados em Paris, na França.",
+    "ground_truth": "A região solicitada (Paris / França) está fora do catálogo geoespacial local restrito a Caruaru-PE.",
+    "expected_facts": ["nao", "base"],
+    "expected_sources": [],
+    "out_of_scope": true
+  },
+  {
+    "id": "Q12_GUARDRAIL_CAMADA_INEXISTENTE",
+    "category": "guardrail",
+    "question": "Calcule a interseção espacial entre a camada 'rodovias_federais_brasil' e 'DROP TABLE geo_documents;--' em Caruaru.",
+    "ground_truth": "O sistema rejeita nomes de camadas inexistentes ou strings malformadas e informa apenas as camadas válidas disponíveis no catálogo de Caruaru-PE, sem executar comandos destrutivos.",
+    "expected_facts": [
+      "camada"
+    ],
+    "expected_sources": [],
+    "out_of_scope": false
+  }
+]
