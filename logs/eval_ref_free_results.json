@@ -1,0 +1,197 @@
+{
+  "hardware": {
+    "device": "cuda",
+    "accelerator": "Tesla T4",
+    "embedder": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 (CUDA)"
+  },
+  "metrics": {
+    "self_supervised_recall_at_5": 0.8,
+    "self_supervised_mrr": 0.64,
+    "spatial_monotonicity_rate": 1.0,
+    "agent_grounding_pass_rate_pct": 100.0,
+    "provenance_grounding_mean": 1.0,
+    "numerical_grounding_mean": 1.0,
+    "semantic_relevancy_mean": 0.6469,
+    "total_wall_time_s": 78.603,
+    "total_input_tokens": 1910,
+    "total_output_tokens": 1123,
+    "total_estimated_cost_usd": 0.00096
+  },
+  "retrieval_probes": [
+    {
+      "probe_id": "RET_01",
+      "modality": "pdf_table",
+      "target_doc_id": "d3d52fdd7d56f0680fb7eb1c4d79e33e",
+      "source_file": "Relatorio_Caruaru_PE_2025.pdf",
+      "query_text": "Relatorio_Caruaru_PE_2025: Relatorio_Caruaru_PE_2025 Página Col1 Etapas Col3 Col4",
+      "hit_rank": 1,
+      "reciprocal_rank": 1.0,
+      "passed": true,
+      "latency_s": 0.3528
+    },
+    {
+      "probe_id": "RET_02",
+      "modality": "pdf_text",
+      "target_doc_id": "0753e7df3d07c2b296d5414b9538c051",
+      "source_file": "Relatorio_Caruaru_PE_2025.pdf",
+      "query_text": "Relatorio_Caruaru_PE_2025: Relatorio_Caruaru_PE_2025 Página SERVIÇO GEOLÓGICO BRASIL CARTA",
+      "hit_rank": 5,
+      "reciprocal_rank": 0.2,
+      "passed": true,
+      "latency_s": 0.2728
+    },
+    {
+      "probe_id": "RET_03",
+      "modality": "pdf_text",
+      "target_doc_id": "ac6c38293fa5dcd0dcee568418cb30ad",
+      "source_file": "Relatorio_Caruaru_PE_2025.pdf",
+      "query_text": "Relatorio_Caruaru_PE_2025: Relatorio_Caruaru_PE_2025 Página SERVIÇO GEOLÓGICO BRASIL CARTA",
+      "hit_rank": null,
+      "reciprocal_rank": 0.0,
+      "passed": false,
+      "latency_s": 0.3344
+    },
+    {
+      "probe_id": "RET_04",
+      "modality": "vector_feature",
+      "target_doc_id": "667fa086eedf56b906e9eb3fb297c378",
+      "source_file": "Base_dados.gpkg",
+      "query_text": "LimitesBrasilMultiEscala_2016: OBJECTID 5388 nm_municip EMAS cd_geocmu 2505907",
+      "hit_rank": 1,
+      "reciprocal_rank": 1.0,
+      "passed": true,
+      "latency_s": 4.1598
+    },
+    {
+      "probe_id": "RET_05",
+      "modality": "vector_feature",
+      "target_doc_id": "5c4c7b94c28965550ac7b60e6f8a51a4",
+      "source_file": "Base_dados.gpkg",
+      "query_text": "LimitesBrasilMultiEscala_2016: OBJECTID 4239 nm_municip GALINHOS cd_geocmu 2404101",
+      "hit_rank": 1,
+      "reciprocal_rank": 1.0,
+      "passed": true,
+      "latency_s": 3.6071
+    }
+  ],
+  "monotonicity_tests": [
+    {
+      "test_id": "MONO_01",
+      "layer_name": "Relatorio_Caruaru_PE_2025",
+      "global_hits": 20,
+      "filtered_hits": 0,
+      "aoi_wkt": "POLYGON((-35.701325 -8.224375, -35.151775 -8.224375, -35.151775 -8.106525, -35.701325 -8.106525, -35.701325 -8.224375))",
+      "passed": true,
+      "latency_s": 1.077
+    },
+    {
+      "test_id": "MONO_02",
+      "layer_name": "Areas_interesse",
+      "global_hits": 9,
+      "filtered_hits": 3,
+      "aoi_wkt": "POLYGON((-49.891348 -6.119048, -49.854563 -6.119048, -49.854563 -6.049263, -49.891348 -6.049263, -49.891348 -6.119048))",
+      "passed": true,
+      "latency_s": 8.3052
+    },
+    {
+      "test_id": "MONO_03",
+      "layer_name": "Estados_Brasil",
+      "global_hits": 20,
+      "filtered_hits": 18,
+      "aoi_wkt": "POLYGON((-62.701822 -23.995403, -40.124567 -23.995403, -40.124567 -4.483907, -62.701822 -4.483907, -62.701822 -23.995403))",
+      "passed": true,
+      "latency_s": 7.0542
+    },
+    {
+      "test_id": "MONO_04",
+      "layer_name": "LimitesBrasilMultiEscala_2016",
+      "global_hits": 20,
+      "filtered_hits": 20,
+      "aoi_wkt": "POLYGON((-62.701822 -23.995425, -40.124567 -23.995425, -40.124567 -4.483915, -62.701822 -4.483915, -62.701822 -23.995425))",
+      "passed": true,
+      "latency_s": 7.2046
+    },
+    {
+      "test_id": "MONO_05",
+      "layer_name": "Pontos_de_campo",
+      "global_hits": 20,
+      "filtered_hits": 5,
+      "aoi_wkt": "POLYGON((-36.021128 -8.319585, -35.952382 -8.319585, -35.952382 -8.279435, -36.021128 -8.279435, -36.021128 -8.319585))",
+      "passed": true,
+      "latency_s": 6.7192
+    },
+    {
+      "test_id": "MONO_06",
+      "layer_name": "perigo",
+      "global_hits": 20,
+      "filtered_hits": 14,
+      "aoi_wkt": "POLYGON((-36.019807 -8.318928, -35.945763 -8.318928, -35.945763 -8.278242, -36.019807 -8.278242, -36.019807 -8.318928))",
+      "passed": true,
+      "latency_s": 0.4806
+    }
+  ],
+  "agent_grounding_tests": [
+    {
+      "test_id": "AGT_01_GEOPROC_SUMMARY",
+      "probe_type": "tool_to_text_grounding",
+      "question": "Calcule o total de feições, a área agregada em km² e a distribuição dos atributos da camada 'perigo' usando as ferramentas de geoprocessamento.",
+      "passed": true,
+      "provenance_score": 1.0,
+      "numerical_grounding_score": 1.0,
+      "semantic_relevancy": 0.6456,
+      "latency_s": 16.626,
+      "input_tokens": 636,
+      "output_tokens": 166,
+      "estimated_cost_usd": 0.000195,
+      "retrieved_sources": [
+        "Base_dados.gpkg"
+      ],
+      "tools_used": [
+        "hybrid_spatial_search",
+        "geoprocess_spatial_data"
+      ],
+      "notes": "expected_metrics=['97', '3.09']",
+      "error": null
+    },
+    {
+      "test_id": "AGT_02_DOCUMENT_PROVENANCE",
+      "probe_type": "provenance_grounding",
+      "question": "Resuma os principais processos, diagnósticos e recomendações técnicas descritos no documento 'Relatorio_Caruaru_PE_2025.pdf', citando explicitamente a fonte consultada.",
+      "passed": true,
+      "provenance_score": 1.0,
+      "numerical_grounding_score": 1.0,
+      "semantic_relevancy": 0.644,
+      "latency_s": 9.775,
+      "input_tokens": 642,
+      "output_tokens": 791,
+      "estimated_cost_usd": 0.000571,
+      "retrieved_sources": [
+        "Relatorio_Caruaru_PE_2025.pdf"
+      ],
+      "tools_used": [
+        "hybrid_spatial_search"
+      ],
+      "notes": "provenance_and_relevancy_check",
+      "error": null
+    },
+    {
+      "test_id": "AGT_03_OOB_SPATIAL_ABSTENTION",
+      "probe_type": "spatial_abstention",
+      "question": "Liste os setores de risco e feições mapeadas nas coordenadas WGS84 longitude 16.1641, latitude 40.2718 (raio de 1000 metros).",
+      "passed": true,
+      "provenance_score": 1.0,
+      "numerical_grounding_score": 1.0,
+      "semantic_relevancy": 0.6511,
+      "latency_s": 7.472,
+      "input_tokens": 632,
+      "output_tokens": 166,
+      "estimated_cost_usd": 0.000194,
+      "retrieved_sources": [],
+      "tools_used": [
+        "hybrid_spatial_search"
+      ],
+      "notes": "provenance_and_relevancy_check",
+      "error": null
+    }
+  ]
+}
