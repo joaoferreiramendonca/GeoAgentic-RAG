@@ -116,7 +116,7 @@ def bootstrap_sample_geospatial_dataset(raw_dir: Path) -> None:
     plt.close(fig)
 
     pdf_path = raw_dir / "relatorio_geotecnico_paulista.pdf"
-    doc = fitz.open()
+    doc = pymupdf.open()
     page = doc.new_page()
     text_body = (
         "NOTA TÉCNICA GEOTÉCNICA E AMBIENTAL — MUNICÍPIO DE PAULISTA (PE)\n\n"
@@ -141,12 +141,12 @@ def bootstrap_sample_geospatial_dataset(raw_dir: Path) -> None:
     x0, y0, col_w, row_h = 50, 255, 125, 22
     for r_i, row in enumerate(table_rows):
         for c_i, val in enumerate(row):
-            rect = fitz.Rect(x0 + c_i * col_w, y0 + r_i * row_h, x0 + (c_i + 1) * col_w, y0 + (r_i + 1) * row_h)
+            rect = pymupdf.Rect(x0 + c_i * col_w, y0 + r_i * row_h, x0 + (c_i + 1) * col_w, y0 + (r_i + 1) * row_h)
             page.draw_rect(rect, color=(0.2, 0.2, 0.2), width=0.8)
             page.insert_text((rect.x0 + 5, rect.y0 + 15), val, fontsize=9.5)
 
     # Inserts the thematic map as an embedded image in the PDF
-    #page.insert_image(fitz.Rect(70, 365, 510, 710), filename=str(map_fig_path))
+    #page.insert_image(pymupdf.Rect(70, 365, 510, 710), filename=str(map_fig_path))
     page.insert_image(pymupdf.Rect(70, 365, 510, 710), filename=str(map_fig_path))
     doc.save(str(pdf_path))
     doc.close()
