@@ -174,7 +174,6 @@ python scripts/audit_repo_readiness.py
 * [ ] **Generic GIS Loader + Data Discovery:** Implementar um carregador genérico de dados GIS com descoberta automática de esquemas, sistemas de referência espacial, geometrias e perfis estatísticos de atributos para suportar qualquer domínio geocientífico ou ambiental sem regras fixas de camada.
 * [ ] **Representação Padronizada com ISO 19115:** Estruturar o catálogo interno de metadados geoespaciais segundo a norma internacional **ISO 19115**, padronizando linhagem, extensão geográfica/temporal, qualidade posicional e palavras-chave temáticas.
 * [ ] **Semantic Mapping Engine:** Adicionar um motor de mapeamento semântico capaz de alinhar automaticamente colunas heterogêneas de diferentes shapefiles, GeoPackages e tabelas PDF a uma ontologia unificada de consulta.
-* [ ] **Predição Conformal e Calibração OOD:** Integrar limiares de *split conformal prediction* para calibrar a confiança da recuperação e garantir critérios formais de abstenção espacial e semântica.
 * [ ] **Persistência de Sessões e Conteinerização:** Persistir o estado das conversas do WebGIS em SQLite/DuckDB e disponibilizar manifestos `Dockerfile` e `docker-compose.yml` prontos para produção.
 * [ ] **Desenho Interativo de Polígonos e Simbologia Customizada:** Adicionar ferramentas de desenho livre de polígonos/retângulos (`Leaflet.draw`) para filtragem espacial e paletas categorizadas por camada na interface WebGIS.
 
