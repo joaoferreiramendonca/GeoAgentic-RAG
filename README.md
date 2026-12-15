@@ -246,7 +246,7 @@ python scripts/audit_repo_readiness.py
 
 ---
 
-## Referência Acadêmica e Agradecimentos
+## Referência Acadêmica
 
 A arquitetura multimodal e agêntica deste repositório foi inspirada por pesquisas recentes sobre recuperação aumentada por geração aplicada a dados geoespaciais e documentos multimodais:
 
