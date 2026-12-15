@@ -167,6 +167,8 @@ Audita o motor de busca sem tokens de LLM e verifica determinismo topológico e 
 | `MONO_01`–`MONO_06` | Invariante Espacial (`Areas_interesse`, `Pontos_de_campo`, `perigo`, etc.) | **6/6 PASS** | `0.48s–8.30s` | `Sub-BBox Hits <= Global Hits` em 100% das camadas |
 | `AGT_01`–`AGT_03` | `tool_to_text`, `provenance`, `spatial_abstention` | **3/3 PASS** | `7.47s–16.63s` | Proveniência `1.00` e acurácia numérica `1.00` |
 
+> **Nota de Contexto Experimental:** Os resultados elevados obtidos nesta suíte (como *Pass Rate* de `100.0%` e invariante espacial de `1.000`) devem ser interpretados à luz da complexidade do conjunto de dados avaliado. Enquanto os autores originais do **GeoAgentic-RAG** validaram sua arquitetura em *benchmarks* multirregionais de larga escala, com dezenas de camadas heterogêneas, consultas altamente ambíguas e maior profundidade relacional, os testes acima foram conduzidos sobre um **recorte municipal único e bem estruturado (Caruaru/PE — SGB/CPRM)**, composto por um relatório técnico vetorizado, uma base vetorial consolidada (`Base_dados.gpkg`) e pontos de campo. Portanto, essas métricas atestam a **integridade da implementação, a ausência de alucinações e a precisão do *grounding* espacial** em escala local, não sendo diretamente comparáveis aos *scores* absolutos reportados no artigo original.
+
 </details>
 
 ---
