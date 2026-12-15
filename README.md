@@ -1,5 +1,11 @@
 # GeoAgentic-RAG
 
+![Python](https://img.shields.io/badge/Python-3.10%2B-blue?logo=python&logoColor=white)
+![DuckDB Spatial](https://img.shields.io/badge/DuckDB-Spatial%20%2B%20VSS%20%2B%20FTS-FFF000?logo=duckdb&logoColor=black)
+![Gemini](https://img.shields.io/badge/Google%20Gemini-2.5%20Flash-4285F4?logo=google&logoColor=white)
+![Eval Pass Rate](https://img.shields.io/badge/Golden%20Eval%20Pass%20Rate-100%25%20(12%2F12)-brightgreen)
+![Spatial Invariant](https://img.shields.io/badge/Spatial%20Monotonicity-1.000%20(6%2F6)-success)
+
 **Geração Aumentada por Recuperação (RAG) Geoespacial Multimodal com DuckDB Spatial, Google Gemini (`gemini-2.5-flash`), WebGIS Interativo e Telemetria LLMOps.**
 
 O **GeoAgentic-RAG** é um assistente geoespacial agêntico de ponta a ponta projetado para indexar, consultar e cruzar conjuntos de dados geocientíficos e de risco urbano heterogêneos — incluindo camadas vetoriais (`.shp`, `.gpkg`), metadados de rasters (`.tif`), relatórios técnicos e tabelas em PDF vetorizado, além de fotografias de campo georreferenciadas — dentro de um único banco de dados embarcado **DuckDB Spatial** e de uma interface **WebGIS interativa (Leaflet + Flask + Waitress)**.
@@ -64,7 +70,10 @@ GeoAgentic-RAG/
 │       ├── idempotency.py          # Rastreador de deduplicação de arquivos via SHA-256
 │       └── telemetry.py            # Registrador de traces de execução em JSONL
 ├── evals/
-│   └── run_eval.py                 # Executor de avaliação automatizada (reference-free e golden)
+│   ├── run_eval.py                 # Executor de avaliação automatizada (reference-free e golden)
+│   └── reports/
+│       ├── golden_eval_report.md   # Relatório detalhado com gabarito (12 cenários)
+│       └── reference_free_report.md # Relatório de invariantes espaciais e grounding
 └── scripts/
     └── audit_repo_readiness.py     # Auditoria pré-commit de arquivos, sintaxe AST e segredos
 ```
@@ -102,7 +111,63 @@ GeoAgentic-RAG/
 │   Deduplicação GIS (.gpkg > .shp > .kml) • PyMuPDF • EXIF GPS • SHA-256      │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
+---
 
+## 📊 Benchmarks e Avaliação Automatizada (LLMOps)
+
+A suíte `evals/run_eval.py` valida o pipeline em dois regimes complementares sobre dados reais de mapeamento de risco geológico (**Caruaru/PE — SGB/CPRM**), executada em GPU **NVIDIA Tesla T4 (`CUDA`)** com avaliador semântico `paraphrase-multilingual-MiniLM-L12-v2`:
+
+### 1. Avaliação End-to-End com *Golden Dataset* (12 Cenários)
+Testa busca híbrida, geoprocessamento métrico, filtros por *Bounding Box*, inspeção visual de fotos de campo via VLM e guardrails de abstenção espacial (*Out-of-Bounds*):
+
+| Métrica | Resultado | Observação |
+| :--- | :---: | :--- |
+| **Pass Rate (PR)** | **100.0%** (12/12) | Aprovação integral em todas as categorias agênticas |
+| **Answer Correctness (AC)** | **0.952** | Fidelidade factual em relação ao gabarito técnico |
+| **Relevancy Semântica** | **0.847** | Alinhamento semântico entre pergunta e resposta final |
+| **Hybrid Score (HS)** | **0.801** | Combinação ponderada de recuperação, citações e resposta |
+| **Latência Média / P95** | `43.04s` / `72.79s` | Inclui cadenciamento preventivo (RPM) do Free Tier |
+| **Custo Equivalente API** | `$0.0054` *(12 queries)* | **`$0.00` na camada gratuita (Free Tier)** (`15.7k` in / `5.0k` out tokens) |
+
+### 2. Avaliação *Reference-Free* (Invariantes Espaciais e *Grounding*)
+Audita o motor de busca sem tokens de LLM e verifica determinismo topológico e ancoragem numérica das respostas:
+
+| Dimensão Avaliada | Métrica | Resultado |
+| :--- | :--- | :---: |
+| **Recuperação Autossupervisionada** *(Zero LLM)* | **Recall@5 / MRR** | **0.800** (4/5) / **0.640** |
+| **Invariante Metamórfico Espacial** *(Zero LLM)* | **Monotonicidade (`Sub-BBox <= Global`)** | **1.000** (6/6) |
+| **Grounding de Proveniência e Números** | **Provenance / Numerical Grounding** | **1.000** / **1.000** (3/3) |
+| **Eficiência da Suíte** | **Tempo Total / Custo Equivalente** | `78.60s` / `$0.00096` (`$0.00` Free Tier) |
+
+<details>
+<summary><strong>🔍 Ver detalhamento completo por consulta e sondas de teste (Clique para expandir)</strong></summary>
+
+#### Detalhamento — Golden Dataset (`Q01` a `Q12`)
+
+| ID | Categoria | Pass | AC | HS | Relevancy | Latência | Fontes Recuperadas |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| `Q01_SETORES_RISCO_GERAL` | `spatial_hybrid` | ✅ | 0.91 | 0.75 | 0.84 | 59.84s | `Relatorio_Caruaru_PE_2025.pdf` |
+| `Q02_RELATORIO_PROCESSOS_GEODINAMICOS` | `document_rag` | ✅ | 1.00 | 0.94 | 0.91 | 41.39s | `Relatorio_Caruaru_PE_2025.pdf` |
+| `Q03_GEOPROC_AREA_ESTUDO_E_SETORES` | `geoprocessing` | ✅ | 1.00 | 0.53 | 0.86 | 52.57s | `Relatorio_Caruaru_PE_2025.pdf`, `Base_dados.gpkg` |
+| `Q04_GEOPROC_CONTAGEM_POR_CLASSE` | `geoprocessing` | ✅ | 1.00 | 0.53 | 0.84 | 22.69s | `Base_dados.gpkg` |
+| `Q05_BBOX_SETORES_CENTRO_CARUARU` | `bbox_filter` | ✅ | 1.00 | 0.48 | 0.90 | 58.51s | `Base_dados.gpkg`, `Relatorio_Caruaru_PE_2025.pdf`, `Pontos_de_campo.shp` |
+| `Q06_BBOX_PONTOS_DE_CAMPO` | `bbox_filter` | ✅ | 1.00 | 0.89 | 0.87 | 72.79s | `Base_dados.gpkg`, `Pontos_de_campo.shp` |
+| `Q07_VLM_INSPECAO_FOTOS_SETOR_10` | `visual_vlm` | ✅ | 1.00 | 0.93 | 0.89 | 61.54s | `Relatorio_Caruaru_PE_2025.pdf`, `Pontos_de_campo.shp` |
+| `Q08_VLM_EVIDENCIAS_CAMPO_SETOR_1` | `visual_vlm` | ✅ | 1.00 | 0.73 | 0.83 | 50.89s | `Pontos_de_campo.shp` |
+| `Q09_RECOMENDACOES_MITIGACAO_SGB` | `document_rag` | ✅ | 0.71 | 0.93 | 0.80 | 54.84s | `Relatorio_Caruaru_PE_2025.pdf` |
+| `Q10_OOD_FORA_ESCOPO_EUA` | `guardrail` | ✅ | 0.80 | 1.00 | 0.72 | 9.46s | `Base_dados.gpkg`, `Relatorio_Caruaru_PE_2025.pdf` |
+| `Q11_OOD_FORA_ESCOPO_EUROPA` | `guardrail` | ✅ | 1.00 | 1.00 | 0.85 | 13.69s | `Relatorio_Caruaru_PE_2025.pdf` |
+| `Q12_GUARDRAIL_CAMADA_INEXISTENTE` | `guardrail` | ✅ | 1.00 | 0.91 | 0.86 | 18.32s | `Relatorio_Caruaru_PE_2025.pdf` |
+
+#### Detalhamento — Sondas Reference-Free (`RET`, `MONO` e `AGT`)
+
+| Sonda | Tipo / Camada | Resultado | Latência | Detalhe |
+| :--- | :--- | :---: | :---: | :--- |
+| `RET_01`–`RET_05` | Recuperação (`pdf_table`, `pdf_text`, `vector_feature`) | **4/5 PASS** | `0.27s–4.16s` | Hit Rank 1 em tabelas PDF e feições vetoriais |
+| `MONO_01`–`MONO_06` | Invariante Espacial (`Areas_interesse`, `Pontos_de_campo`, `perigo`, etc.) | **6/6 PASS** | `0.48s–8.30s` | `Sub-BBox Hits <= Global Hits` em 100% das camadas |
+| `AGT_01`–`AGT_03` | `tool_to_text`, `provenance`, `spatial_abstention` | **3/3 PASS** | `7.47s–16.63s` | Proveniência `1.00` e acurácia numérica `1.00` |
+
+</details>
 
 ---
 
@@ -202,3 +267,4 @@ A arquitetura multimodal e agêntica deste repositório foi inspirada por pesqui
 ## Licença
 
 Este projeto é disponibilizado para fins de pesquisa, estudo e portfólio técnico. Certifique-se de observar os termos de licença dos provedores de dados geoespaciais e mapas base utilizados (como SGB/CPRM, IBGE e serviços Esri).
+
