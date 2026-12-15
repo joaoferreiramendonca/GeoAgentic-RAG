@@ -255,13 +255,18 @@ A arquitetura multimodal e agêntica deste repositório foi inspirada por pesqui
 > *Nota:* Substitua os campos genéricos de autoria no bloco BibTeX abaixo pelos nomes exatos dos autores dos respectivos *preprints* ao citar estas referências em trabalhos acadêmicos:
 
 ```bibtex
-@article{geoagentic_rag_2026,
-  title   = {GeoAgentic-RAG: Agentic Retrieval-Augmented Generation for Geospatial Analysis},
-  author  = {Autores do GeoAgentic-RAG},
-  journal = {arXiv preprint},
-  year    = {2026},
-  note    = {Inspirado nas arquiteturas GeoAgentic-RAG e RAG-Anything}
-}
+@article{LIANG2026105195,
+title = {GeoAgentic-RAG: A Multi-Agent framework for autonomous geospatial reasoning and visual insight generation with LLM},
+journal = {International Journal of Applied Earth Observation and Geoinformation},
+volume = {147},
+pages = {105195},
+year = {2026},
+issn = {1569-8432},
+doi = {https://doi.org/10.1016/j.jag.2026.105195},
+url = {https://www.sciencedirect.com/science/article/pii/S1569843226001111},
+author = {Chao Liang and Yuanzheng Cui and Run Shi and Guixiang Zha and Xin Yin and Mingzhong Xiao and Dong Xu and Xuejun Duan and Bo Huang},
+keywords = {Geospatial Analysis, Multi-Agent Spatial Reasoning, Spatial Semantic Understanding, Retrieval-Augmented Generation},
+abstract = {Conventional Retrieval-Augmented Generation (RAG) systems have limited effectiveness in geospatial question answering because text-based similarity retrieval cannot adequately represent spatial semantics such as topology and spatial context. To overcome this limitation, we propose GeoAgentic-RAG, a multi-agent framework that enables multimodal large language models (MLLMs) to perform autonomous geospatial reasoning. The framework integrates natural language query parsing, semantic-spatial retrieval, and executable geospatial analysis within a unified, agent-based workflow. Multiple specialized agents collaboratively interpret user queries, retrieve relevant vector and raster datasets from a unified geospatial database, decompose analytical tasks, generate valid spatial logic, and produce interpretable analytical results. We evaluate GeoAgentic-RAG using a benchmark of geospatial retrieval, feature characterization, and spatial relational reasoning tasks in Nanjing and Guangzhou. The proposed framework achieves a pass rate of 85.3% and an answer correctness of 88.3%, outperforming conventional RAG methods and representative code-generation baselines. These results demonstrate that agent-based integration of retrieval and spatial analysis substantially improves the reliability of geospatial question answering and provides a practical framework for the next-generation intelligent GIS applications.}
 ```
 
 ---
