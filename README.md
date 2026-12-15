@@ -251,8 +251,7 @@ python scripts/audit_repo_readiness.py
 A arquitetura multimodal e agêntica deste repositório foi inspirada por pesquisas recentes sobre recuperação aumentada por geração aplicada a dados geoespaciais e documentos multimodais:
 
 * **GeoAgentic-RAG** (2026) — *Agentic Retrieval-Augmented Generation for Geospatial Data and Spatial Reasoning.*
-
-> *Nota:* Substitua os campos genéricos de autoria no bloco BibTeX abaixo pelos nomes exatos dos autores dos respectivos *preprints* ao citar estas referências em trabalhos acadêmicos:
+  
 
 ```bibtex
 @article{LIANG2026105195,
